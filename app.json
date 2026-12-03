@@ -1,0 +1,16 @@
+{
+  "expo": {
+    "name": "Skin First",
+    "slug": "hospital-app",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "scheme": "hospitalapp",
+    "userInterfaceStyle": "light",
+    "web": {
+      "bundler": "metro"
+    },
+    "plugins": [
+      "expo-router"
+    ]
+  }
+}
