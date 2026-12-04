@@ -8,7 +8,11 @@ type SpecialtyKey =
   | 'dentistry'
   | 'cardiology'
   | 'ophthalmology'
-  | 'aesthetic';
+  | 'aesthetic'
+  | 'general';
+
+type CurrencyCode = 'KZT' | 'USD' | 'EUR' | 'RUB';
+type MedTopicKey = 'all' | 'heart' | 'back' | 'skin' | 'nerves';
 
 interface Specialist {
   id: number;
@@ -27,6 +31,17 @@ interface Specialist {
   reviewsKz: string[];
   reviewsEn: string[];
   feeUSD: number;
+}
+
+interface MedicineReferenceItem {
+  id: string;
+  topic: Exclude<MedTopicKey, 'all'>;
+  nameKz: string;
+  nameEn: string;
+  groupKz: string;
+  groupEn: string;
+  noteKz: string;
+  noteEn: string;
 }
 
 interface AddOnItem {
@@ -51,6 +66,25 @@ interface AppointmentRecord {
   focus: string;
   method: string;
   totalLabel: string;
+}
+
+interface ExternalProductItem {
+  id: number;
+  title: string;
+  category: string;
+  price: number;
+  thumbnail: string;
+}
+
+interface SavedPatientProfile {
+  fullName: string;
+  phone: string;
+  email: string;
+  password: string;
+  avatarUri: string;
+  currency: CurrencyCode;
+  reminderEnabled: boolean;
+  offersEnabled: boolean;
 }
 
 const SPECIALISTS: Specialist[] = [
@@ -162,6 +196,123 @@ const SPECIALISTS: Specialist[] = [
     reviewsEn: ['"Even skin tone and much calmer barrier" — Dinara', '"Explained every step in advance" — Ali'],
     feeUSD: 115,
   },
+  {
+    id: 7,
+    initials: 'TN',
+    avatarBg: '#4338CA',
+    avatarUrl: 'https://images.pexels.com/photos/5327921/pexels-photo-5327921.jpeg?auto=compress&cs=tinysrgb&w=240',
+    name: 'Dr. Timur Nurlan',
+    age: 37,
+    specialtyKz: 'Стоматолог-хирург',
+    specialtyEn: 'Dental Surgeon',
+    category: 'dentistry',
+    experienceYears: 10,
+    rating: 4.9,
+    aboutKz: 'Ақыл тістерді алу, имплантацияға дайындық және қызыл иекті сауықтыру.',
+    aboutEn: 'Wisdom tooth extractions, implant preparation, and gum health care.',
+    reviewsKz: ['«Бәрін сабырмен түсіндіріп, тез әрі жеңіл өтті» — Аружан', '«Өте жауапты дәрігер» — Ерлан'],
+    reviewsEn: ['"Calmly explained everything, quick and smooth visit" — Aruzhan', '"Very responsible specialist" — Yerlan'],
+    feeUSD: 100,
+  },
+  {
+    id: 8,
+    initials: 'AO',
+    avatarBg: '#BE185D',
+    avatarUrl: 'https://images.pexels.com/photos/7579831/pexels-photo-7579831.jpeg?auto=compress&cs=tinysrgb&w=240',
+    name: 'Dr. Amina Omarova',
+    age: 33,
+    specialtyKz: 'Дерматолог',
+    specialtyEn: 'Dermatologist',
+    category: 'dermatology',
+    experienceYears: 6,
+    rating: 4.8,
+    aboutKz: 'Жасөспірім және ересек терідегі бөртпелер, розацеа және күнделікті күтімді іріктеу.',
+    aboutEn: 'Teen and adult breakouts, rosacea management, and tailored daily skincare.',
+    reviewsKz: ['«Тері күтімін артық банкісіз қарапайым етіп берді» — Зарина', '«Нақты әрі жылы қабылдады» — Әмір'],
+    reviewsEn: ['"Kept skincare simple and effective" — Zarina', '"Clear and warm consultation" — Amir'],
+    feeUSD: 90,
+  },
+  {
+    id: 9,
+    initials: 'RB',
+    avatarBg: '#047857',
+    avatarUrl: 'https://images.pexels.com/photos/6749778/pexels-photo-6749778.jpeg?auto=compress&cs=tinysrgb&w=240',
+    name: 'Dr. Rustam Bekov',
+    age: 43,
+    specialtyKz: 'Терапевт',
+    specialtyEn: 'General Physician',
+    category: 'general',
+    experienceYears: 14,
+    rating: 4.9,
+    aboutKz: 'Жалпы хал-жағдайды бағалау, анализдерді талдау және қай бейінді маманға баруды анықтау.',
+    aboutEn: 'General health checkups, lab result review, and specialist referral guidance.',
+    reviewsKz: ['«Қандай анализ тапсыру керегін нақты айтты» — Индира', '«Тәжірибелі әрі мұқият терапевт» — Бауыржан'],
+    reviewsEn: ['"Told me exactly which lab tests mattered" — Indira', '"Experienced and thorough physician" — Bauyrzhan'],
+    feeUSD: 80,
+  },
+];
+
+const MEDICINE_REFERENCE: MedicineReferenceItem[] = [
+  {
+    id: 'm1',
+    topic: 'heart',
+    nameKz: 'Магний + Калий кешені (анықтама)',
+    nameEn: 'Magnesium + Potassium Complex (Ref)',
+    groupKz: 'Жүрек ауруына • Микроэлементтік қолдау',
+    groupEn: 'For Heart • Electrolyte Support',
+    noteKz: 'Жүрек ырғағы мен қан қысымын бақылауда кардиолог кеңесімен қарастырылады.',
+    noteEn: 'Reviewed with a cardiologist for heart rhythm and blood pressure support.',
+  },
+  {
+    id: 'm2',
+    topic: 'heart',
+    nameKz: 'Омега-3 (EPA/DHA) кардио-формасы',
+    nameEn: 'Omega-3 (EPA/DHA) Cardio Formula',
+    groupKz: 'Жүрек ауруына • Қан тамырлары тобы',
+    groupEn: 'For Heart • Vascular Support',
+    noteKz: 'Липидтік профиль мен тамырлардың серпімділігін қолдауға арналған анықтамалық топ.',
+    noteEn: 'Reference group supporting lipid balance and vessel elasticity.',
+  },
+  {
+    id: 'm3',
+    topic: 'back',
+    nameKz: 'Жергілікті қабынуға қарсы гель / жақпамай',
+    nameEn: 'Topical Anti-inflammatory Gel',
+    groupKz: 'Бел ауруына • Жергілікті терапия',
+    groupEn: 'For Back Pain • Topical Care',
+    noteKz: 'Бел мен омыртқа аймағындағы ауырсыну мен қабынуды уақытша басуға бағытталған топ.',
+    noteEn: 'Reference group for localized lower-back discomfort and inflammation.',
+  },
+  {
+    id: 'm4',
+    topic: 'back',
+    nameKz: 'В тобының дәрумендері (B1, B6, B12)',
+    nameEn: 'B-Complex Vitamins (B1, B6, B12)',
+    groupKz: 'Бел ауруына • Жүйке-бұлшықет қолдауы',
+    groupEn: 'For Back Pain • Neuromuscular Support',
+    noteKz: 'Жүйке талшықтарының қызметін қолдау үшін невропатолог тағайындауымен қолданылады.',
+    noteEn: 'Supports nerve tissue function when advised by a neurologist.',
+  },
+  {
+    id: 'm5',
+    topic: 'skin',
+    nameKz: 'Керамидті қалпына келтіру кремі',
+    nameEn: 'Ceramide Barrier Cream',
+    groupKz: 'Теріге • Қорғаныш тосқауылы',
+    groupEn: 'For Skin • Barrier Repair',
+    noteKz: 'Құрғақ және тітіркенген теріні тыныштандыруға арналған дерматологиялық құрал.',
+    noteEn: 'Dermatological care for dry or irritated skin barriers.',
+  },
+  {
+    id: 'm6',
+    topic: 'nerves',
+    nameKz: 'Магний глицинаты / тыныштандыру кешені',
+    nameEn: 'Magnesium Glycinate / Calm Complex',
+    groupKz: 'Жүйкеге • Күйзеліс пен ұйқы',
+    groupEn: 'For Nerves • Stress & Sleep',
+    noteKz: 'Күйзеліс пен шаршау кезінде жүйке жүйесін қолдауға арналған анықтамалық топ.',
+    noteEn: 'Reference group supporting relaxation and nervous system balance.',
+  },
 ];
 
 const ADD_ONS: AddOnItem[] = [
@@ -171,10 +322,21 @@ const ADD_ONS: AddOnItem[] = [
 ];
 
 const BASE_PAY_METHODS = ['Kaspi Pay', 'Apple Pay'] as const;
-const DAYS_KZ = ['Бүгін', 'Ертең', 'Бүрсігүні'];
-const DAYS_EN = ['Today', 'Tomorrow', 'In 2 days'];
+const CALENDAR_DATES = [
+  { iso: '2026-12-04', dayNum: '4', labelKz: '4 жел. (Бүгін)', labelEn: 'Dec 4 (Today)' },
+  { iso: '2026-12-05', dayNum: '5', labelKz: '5 жел. (Сб)', labelEn: 'Dec 5 (Sat)' },
+  { iso: '2026-12-06', dayNum: '6', labelKz: '6 жел. (Жс)', labelEn: 'Dec 6 (Sun)' },
+  { iso: '2026-12-07', dayNum: '7', labelKz: '7 жел. (Дс)', labelEn: 'Dec 7 (Mon)' },
+  { iso: '2026-12-08', dayNum: '8', labelKz: '8 жел. (Сс)', labelEn: 'Dec 8 (Tue)' },
+  { iso: '2026-12-09', dayNum: '9', labelKz: '9 жел. (Ср)', labelEn: 'Dec 9 (Wed)' },
+  { iso: '2026-12-10', dayNum: '10', labelKz: '10 жел. (Бс)', labelEn: 'Dec 10 (Thu)' },
+];
+
 const SLOTS = ['10:00 AM', '12:30 PM', '03:00 PM', '05:30 PM'];
 const FOCUS_TAGS = ['Алғашқы кеңес', 'Толық тексеріс', 'Емдеу жоспары'];
+
+const STORAGE_PROFILES_KEY = 'aura_derm_profiles_v1';
+const STORAGE_LAST_EMAIL_KEY = 'aura_derm_last_email_v1';
 
 const COPY = {
   kz: {
@@ -187,8 +349,8 @@ const COPY = {
     signUpTab: 'Тіркелу',
     loginTitle: 'Клиникаға кіру',
     signupTitle: 'Жаңа пациентті тіркеу',
-    loginSub: 'Email мен құпия сөз арқылы жеке кабинетке кіріңіз',
-    signupSub: 'Онлайн клиникаға тіркелу үшін мәліметтеріңізді толтырыңыз',
+    loginSub: 'Email мен құпия сөз арқылы сақталған профиліңізге кіріңіз',
+    signupSub: 'Тіркелген деректеріңіз бен суретіңіз келесі кірулерде сақталады',
     nameLabel: 'Аты-жөні',
     phoneLabel: 'Телефон нөмірі',
     emailLabel: 'Электрондық пошта',
@@ -209,6 +371,7 @@ const COPY = {
     catCard: 'Кардиолог',
     catOphth: 'Офтальмолог',
     catAes: 'Эстетика',
+    catGen: 'Терапевт',
     ageSuffix: 'жас',
     yrsSuffix: 'жыл стаж',
     reviewsHeading: 'Пациенттер пікірлері (Отзыв)',
@@ -220,9 +383,22 @@ const COPY = {
     hideDetailsBtn: 'Жабу',
     bookCardBtn: 'Жазылу →',
     toBookingBtn: 'Уақыт таңдауға өту →',
+    apiCardTitle: 'Сыртқы API дерегі (DummyJSON)',
+    apiRefreshBtn: 'Келесісін алу',
+    apiFallbackTitle: 'Өнім дерегі жүктелуде...',
+    fxApiPrefix: 'Валюта бағамы (Frankfurter API)',
+    medSectionTitle: 'Дәрілер анықтамалығы (бағыт бойынша)',
+    medTopicAll: 'Барлығы',
+    medTopicHeart: 'Жүрек ауруына',
+    medTopicBack: 'Бел ауруына',
+    medTopicSkin: 'Теріге',
+    medTopicNerves: 'Жүйкеге',
+    medDisclaimer: 'Анықтамалық ақпарат: дәрілік құралдарды дәрігердің кеңесімен таңдаңыз.',
     bookingTitle: 'Қабылдау уақыты',
-    dayLabel: 'Күнді таңдаңыз',
+    calendarToggleBtn: 'Күнтізбені ашу / жабу',
+    calendarLabel: 'Күнтізбеден күнді таңдаңыз',
     slotsLabel: 'Бос сағаттар',
+    selectedDoctorLabel: 'Жазылатын дәрігер',
     focusLabel: 'Қабылдау мақсаты',
     notePlaceholder: 'Симптом немесе ескертпе (міндетті емес)...',
     toPaymentBtn: 'Төлем бетіне өту →',
@@ -239,21 +415,18 @@ const COPY = {
     promoLabel: 'Промокод (мысалы: AURA10 — 10% жеңілдік)',
     promoPlaceholder: 'AURA10',
     promoApplied: '10% жеңілдік қолданылды (AURA10)',
-    kztBtn: 'Теңге (₸)',
-    usdBtn: 'Доллар ($)',
+    currencySettingLabel: 'Валюта таңдау',
     confirmPayBtn: 'Төлемді растау және сақтау',
     profileTitle: 'Профиль',
     pickFromGalleryBtn: 'Галереядан фото таңдау',
     clearAvatarBtn: 'Өшіру',
-    languageSettingLabel: 'Тіл / Language',
-    currencySettingLabel: 'Әдепкі валюта',
     notifTitle: 'Хабарландырулар',
     notifReminder: 'Қабылдау ескертпесі',
     notifOffers: 'Жеңілдіктер мен акциялар',
     passManagerTitle: 'Құпия сөзді өзгерту',
     newPassPlaceholder: 'Жаңа құпия сөз',
     savePassBtn: 'Құпия сөзді сақтау',
-    passSavedMsg: 'Құпия сөз жаңартылды.',
+    passSavedMsg: 'Құпия сөз жаңартылды және сақталды.',
     profilePhone: 'Телефон',
     favoritesTitle: 'Таңдаулы дәрігерлер',
     noFavorites: 'Әзірге таңдаулы дәрігер қосылмаған.',
@@ -274,8 +447,8 @@ const COPY = {
     signUpTab: 'Sign Up',
     loginTitle: 'Sign In to Clinic',
     signupTitle: 'Create Patient Profile',
-    loginSub: 'Sign in with your email and password',
-    signupSub: 'Fill in your details to register at the clinic',
+    loginSub: 'Sign in with email and password to load saved profile',
+    signupSub: 'Registered info and photo stay saved for next sign-ins',
     nameLabel: 'Full Name',
     phoneLabel: 'Phone Number',
     emailLabel: 'Email Address',
@@ -296,6 +469,7 @@ const COPY = {
     catCard: 'Cardiologist',
     catOphth: 'Ophthalmologist',
     catAes: 'Aesthetic',
+    catGen: 'General',
     ageSuffix: 'y/o',
     yrsSuffix: 'yrs exp',
     reviewsHeading: 'Patient Reviews',
@@ -307,9 +481,22 @@ const COPY = {
     hideDetailsBtn: 'Hide',
     bookCardBtn: 'Book →',
     toBookingBtn: 'Choose Time →',
+    apiCardTitle: 'External API Data (DummyJSON)',
+    apiRefreshBtn: 'Next Item',
+    apiFallbackTitle: 'Loading product...',
+    fxApiPrefix: 'FX Rate (Frankfurter API)',
+    medSectionTitle: 'Medicine Guide (By Condition)',
+    medTopicAll: 'All',
+    medTopicHeart: 'For Heart',
+    medTopicBack: 'For Back Pain',
+    medTopicSkin: 'For Skin',
+    medTopicNerves: 'For Nerves',
+    medDisclaimer: 'Reference guide: consult a doctor before choosing medications.',
     bookingTitle: 'Appointment Time',
-    dayLabel: 'Select Day',
+    calendarToggleBtn: 'Open / Hide Calendar',
+    calendarLabel: 'Pick Date in Calendar',
     slotsLabel: 'Available Slots',
+    selectedDoctorLabel: 'Selected Doctor',
     focusLabel: 'Visit Goal',
     notePlaceholder: 'Symptoms or note (optional)...',
     toPaymentBtn: 'Go to Payment →',
@@ -317,7 +504,7 @@ const COPY = {
     addonLabel: 'Care Add-on',
     methodLabel: 'Payment Method',
     addCardTitle: 'Register New Card',
-    cardBankPlaceholder: 'Bank / Card label (e.g. Visa, Mastercard)',
+    cardBankPlaceholder: 'Bank / Card label (e.g. Kaspi Gold, Visa)',
     cardNumberPlaceholder: 'Card number (e.g. 4400 1234 5678 4821)',
     cardExpiryPlaceholder: 'Expiry (MM/YY)',
     addCardBtn: 'Save Card',
@@ -326,21 +513,18 @@ const COPY = {
     promoLabel: 'Promo code (e.g. AURA10 for 10% off)',
     promoPlaceholder: 'AURA10',
     promoApplied: '10% discount applied (AURA10)',
-    kztBtn: 'KZT (₸)',
-    usdBtn: 'USD ($)',
+    currencySettingLabel: 'Currency Selection',
     confirmPayBtn: 'Confirm & Save Booking',
     profileTitle: 'Profile',
     pickFromGalleryBtn: 'Choose Photo from Gallery',
     clearAvatarBtn: 'Remove',
-    languageSettingLabel: 'Language',
-    currencySettingLabel: 'Default Currency',
     notifTitle: 'Notifications',
     notifReminder: 'Appointment Reminders',
     notifOffers: 'Special Offers & Discounts',
     passManagerTitle: 'Password Manager',
     newPassPlaceholder: 'New password',
     savePassBtn: 'Update Password',
-    passSavedMsg: 'Password updated.',
+    passSavedMsg: 'Password updated and saved.',
     profilePhone: 'Phone',
     favoritesTitle: 'Favorite Doctors',
     noFavorites: 'No favorite doctors added yet.',
@@ -352,6 +536,34 @@ const COPY = {
     errCard: 'Please enter a card number.',
   },
 } as const;
+
+const CURRENCY_OPTIONS: { code: CurrencyCode; labelKz: string; labelEn: string }[] = [
+  { code: 'KZT', labelKz: 'Теңге (₸)', labelEn: 'KZT (₸)' },
+  { code: 'USD', labelKz: 'Доллар ($)', labelEn: 'USD ($)' },
+  { code: 'EUR', labelKz: 'Еуро (€)', labelEn: 'EUR (€)' },
+  { code: 'RUB', labelKz: 'Рубль (₽)', labelEn: 'RUB (₽)' },
+];
+
+const readStoredProfiles = (): Record<string, SavedPatientProfile> => {
+  if (Platform.OS === 'web' && typeof window !== 'undefined' && window.localStorage) {
+    try {
+      const raw = window.localStorage.getItem(STORAGE_PROFILES_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === 'object') return parsed;
+      }
+    } catch {}
+  }
+  return {};
+};
+
+const writeStoredProfiles = (map: Record<string, SavedPatientProfile>) => {
+  if (Platform.OS === 'web' && typeof window !== 'undefined' && window.localStorage) {
+    try {
+      window.localStorage.setItem(STORAGE_PROFILES_KEY, JSON.stringify(map));
+    } catch {}
+  }
+};
 
 export default function AuraDermApp() {
   const [lang, setLang] = useState<'kz' | 'en'>('kz');
@@ -382,10 +594,18 @@ export default function AuraDermApp() {
   const [sortByRating, setSortByRating] = useState<boolean>(true);
   const [expandedDocId, setExpandedDocId] = useState<number | null>(2);
   const [selectedDocId, setSelectedDocId] = useState<number>(SPECIALISTS[0].id);
-  const [dayIndex, setDayIndex] = useState(0);
-  const [selectedSlot, setSelectedSlot] = useState(SLOTS[0]);
-  const [focusTag, setFocusTag] = useState(FOCUS_TAGS[0]);
-  const [note, setNote] = useState('');
+
+  const [calendarOpen, setCalendarOpen] = useState<boolean>(true);
+  const [dateIndex, setDateIndex] = useState<number>(0);
+  const [selectedSlot, setSelectedSlot] = useState<string>(SLOTS[0]);
+  const [focusTag, setFocusTag] = useState<string>(FOCUS_TAGS[0]);
+  const [note, setNote] = useState<string>('');
+
+  const [productItem, setProductItem] = useState<ExternalProductItem | null>(null);
+  const [productIdCounter, setProductIdCounter] = useState<number>(1);
+  const [productLoading, setProductLoading] = useState<boolean>(false);
+  const [fxSummary, setFxSummary] = useState<string>('1 USD = 0.92 EUR');
+  const [medTopic, setMedTopic] = useState<MedTopicKey>('all');
 
   const [selectedAddOnId, setSelectedAddOnId] = useState<string>('none');
   const [savedCards, setSavedCards] = useState<SavedCard[]>([
@@ -397,20 +617,111 @@ export default function AuraDermApp() {
   const [cardError, setCardError] = useState('');
   const [payMethod, setPayMethod] = useState<string>('Kaspi Gold •••• 4821');
   const [promoCode, setPromoCode] = useState('');
-  const [currency, setCurrency] = useState<'KZT' | 'USD'>('KZT');
-  const [rateKZT, setRateKZT] = useState<number>(525);
+  const [currency, setCurrency] = useState<CurrencyCode>('KZT');
+  const [ratesFromUSD, setRatesFromUSD] = useState<Record<CurrencyCode, number>>({
+    USD: 1,
+    KZT: 525,
+    EUR: 0.92,
+    RUB: 96,
+  });
   const [receipt, setReceipt] = useState('');
   const [bookings, setBookings] = useState<AppointmentRecord[]>([]);
 
-  useEffect(() => {
-    fetch('https://open.er-api.com/v6/latest/USD')
+  const persistCurrentProfile = (overrides?: Partial<SavedPatientProfile>) => {
+    const cleanEmail = email.trim().toLowerCase();
+    if (!cleanEmail) return;
+    const currentMap = readStoredProfiles();
+    currentMap[cleanEmail] = {
+      fullName,
+      phone,
+      email: email.trim(),
+      password,
+      avatarUri: userAvatarUri,
+      currency,
+      reminderEnabled,
+      offersEnabled,
+      ...overrides,
+    };
+    writeStoredProfiles(currentMap);
+    if (Platform.OS === 'web' && typeof window !== 'undefined' && window.localStorage) {
+      try {
+        window.localStorage.setItem(STORAGE_LAST_EMAIL_KEY, cleanEmail);
+      } catch {}
+    }
+  };
+
+  const loadProductFromDummyJson = (targetId?: number) => {
+    const nextId = targetId ?? productIdCounter;
+    setProductLoading(true);
+    fetch(`https://dummyjson.com/products/${nextId}`)
       .then((res) => res.json())
       .then((data) => {
-        if (data?.rates?.KZT) {
-          setRateKZT(Number(data.rates.KZT.toFixed(2)));
+        if (data?.title) {
+          setProductItem({
+            id: Number(data.id || nextId),
+            title: String(data.title),
+            category: String(data.category || 'Catalog'),
+            price: Number(data.price || 0),
+            thumbnail: String(data.thumbnail || ''),
+          });
+          setProductIdCounter((nextId % 30) + 1);
+        }
+      })
+      .catch(() => {})
+      .finally(() => setProductLoading(false));
+  };
+
+  useEffect(() => {
+    const map = readStoredProfiles();
+    let initialEmail = '';
+    if (Platform.OS === 'web' && typeof window !== 'undefined' && window.localStorage) {
+      try {
+        initialEmail = window.localStorage.getItem(STORAGE_LAST_EMAIL_KEY) || '';
+      } catch {}
+    }
+    const profileToLoad = (initialEmail && map[initialEmail]) || map['akerke@auraderm.kz'];
+    if (profileToLoad) {
+      setFullName(profileToLoad.fullName);
+      setPhone(profileToLoad.phone);
+      setEmail(profileToLoad.email);
+      setPassword(profileToLoad.password || '');
+      setUserAvatarUri(profileToLoad.avatarUri || '');
+      setUserAvatarBroken(false);
+      if (profileToLoad.currency) setCurrency(profileToLoad.currency);
+      if (typeof profileToLoad.reminderEnabled === 'boolean') setReminderEnabled(profileToLoad.reminderEnabled);
+      if (typeof profileToLoad.offersEnabled === 'boolean') setOffersEnabled(profileToLoad.offersEnabled);
+    }
+
+    fetch('https://api.frankfurter.dev/v1/latest?base=USD&symbols=EUR,GBP')
+      .then((res) => res.json())
+      .then((data) => {
+        if (data?.rates?.EUR) {
+          const eurRate = Number(Number(data.rates.EUR).toFixed(2));
+          setRatesFromUSD((prev) => ({
+            ...prev,
+            USD: 1,
+            EUR: eurRate,
+          }));
+          setFxSummary(`1 USD = ${eurRate} EUR`);
         }
       })
       .catch(() => {});
+
+    fetch('https://open.er-api.com/v6/latest/USD')
+      .then((res) => res.json())
+      .then((data) => {
+        if (data?.rates) {
+          setRatesFromUSD((prev) => ({
+            USD: 1,
+            KZT: data.rates.KZT ? Number(Number(data.rates.KZT).toFixed(2)) : prev.KZT,
+            EUR: prev.EUR,
+            RUB: data.rates.RUB ? Number(Number(data.rates.RUB).toFixed(2)) : prev.RUB,
+          }));
+        }
+      })
+      .catch(() => {});
+
+    loadProductFromDummyJson(1);
   }, []);
 
   const handlePickFromGallery = () => {
@@ -426,6 +737,7 @@ export default function AuraDermApp() {
           if (typeof reader.result === 'string') {
             setUserAvatarUri(reader.result);
             setUserAvatarBroken(false);
+            persistCurrentProfile({ avatarUri: reader.result });
           }
         };
         reader.readAsDataURL(file);
@@ -434,15 +746,22 @@ export default function AuraDermApp() {
     }
   };
 
+  const formatFromUSD = (usdAmount: number, code: CurrencyCode): string => {
+    const converted = usdAmount * ratesFromUSD[code];
+    if (code === 'KZT') return `${Math.round(converted).toLocaleString('ru-RU')} ₸`;
+    if (code === 'EUR') return `€${converted.toFixed(2)}`;
+    if (code === 'RUB') return `${Math.round(converted).toLocaleString('ru-RU')} ₽`;
+    return `$${usdAmount.toFixed(2)}`;
+  };
+
   const selectedDoc = doctorsList.find((d) => d.id === selectedDocId) ?? doctorsList[0];
-  const dayList = lang === 'kz' ? DAYS_KZ : DAYS_EN;
-  const currentDayLabel = dayList[dayIndex];
+  const currentDateItem = CALENDAR_DATES[dateIndex] ?? CALENDAR_DATES[0];
+  const currentDayLabel = lang === 'kz' ? currentDateItem.labelKz : currentDateItem.labelEn;
   const activeAddOn = ADD_ONS.find((a) => a.id === selectedAddOnId) ?? ADD_ONS[0];
   const hasPromo = promoCode.trim().toUpperCase() === 'AURA10';
   const rawUSD = selectedDoc.feeUSD + activeAddOn.priceUSD;
   const finalUSD = hasPromo ? Number((rawUSD * 0.9).toFixed(2)) : rawUSD;
-  const totalKZT = Math.round(finalUSD * rateKZT);
-  const priceDisplay = currency === 'KZT' ? `${totalKZT.toLocaleString('ru-RU')} ₸` : `$${finalUSD.toFixed(2)}`;
+  const priceDisplay = formatFromUSD(finalUSD, currency);
 
   const avatarInitials =
     fullName
@@ -480,14 +799,38 @@ export default function AuraDermApp() {
   };
 
   const handleAuthSubmit = () => {
+    const cleanEmail = email.trim().toLowerCase();
     if (authMode === 'signin') {
-      if (!email.trim()) {
+      if (!cleanEmail) {
         setErrorMsg(t.errLogin);
         return;
       }
-    } else if (!fullName.trim() || !email.trim()) {
-      setErrorMsg(t.errSignup);
-      return;
+      const map = readStoredProfiles();
+      const existing = map[cleanEmail];
+      if (existing) {
+        setFullName(existing.fullName || fullName);
+        setPhone(existing.phone || phone);
+        setEmail(existing.email);
+        if (existing.password) setPassword(existing.password);
+        setUserAvatarUri(existing.avatarUri || '');
+        setUserAvatarBroken(false);
+        if (existing.currency) setCurrency(existing.currency);
+        if (typeof existing.reminderEnabled === 'boolean') setReminderEnabled(existing.reminderEnabled);
+        if (typeof existing.offersEnabled === 'boolean') setOffersEnabled(existing.offersEnabled);
+      } else {
+        persistCurrentProfile({ email: email.trim() });
+      }
+    } else {
+      if (!fullName.trim() || !cleanEmail) {
+        setErrorMsg(t.errSignup);
+        return;
+      }
+      const map = readStoredProfiles();
+      const existing = map[cleanEmail];
+      const nextAvatar = userAvatarUri || existing?.avatarUri || '';
+      setUserAvatarUri(nextAvatar);
+      setUserAvatarBroken(false);
+      persistCurrentProfile({ email: email.trim(), avatarUri: nextAvatar });
     }
     setErrorMsg('');
     setPage('home');
@@ -537,6 +880,8 @@ export default function AuraDermApp() {
     })
     .sort((a, b) => (sortByRating ? b.rating - a.rating || b.experienceYears - a.experienceYears : a.id - b.id));
 
+  const visibleMedicines = MEDICINE_REFERENCE.filter((m) => medTopic === 'all' || m.topic === medTopic);
+
   const favoriteDoctors = doctorsList.filter((d) => favoriteIds.includes(d.id));
   const latestBooking = bookings[0];
   const activeAppointmentSummary = latestBooking
@@ -568,9 +913,11 @@ export default function AuraDermApp() {
 
   const handleSaveNewPassword = () => {
     if (!newPassword.trim()) return;
-    setPassword(newPassword.trim());
+    const trimmed = newPassword.trim();
+    setPassword(trimmed);
     setNewPassword('');
     setPassUpdatedNotice(t.passSavedMsg);
+    persistCurrentProfile({ password: trimmed });
   };
 
   const renderUserAvatar = (size: number, fontSize: number) => {
@@ -645,10 +992,24 @@ export default function AuraDermApp() {
             {authMode === 'signup' && (
               <>
                 <Text style={styles.fieldLabel}>{t.nameLabel}</Text>
-                <TextInput style={styles.field} value={fullName} onChangeText={setFullName} />
+                <TextInput
+                  style={styles.field}
+                  value={fullName}
+                  onChangeText={(val) => {
+                    setFullName(val);
+                    persistCurrentProfile({ fullName: val });
+                  }}
+                />
 
                 <Text style={styles.fieldLabel}>{t.phoneLabel}</Text>
-                <TextInput style={styles.field} value={phone} onChangeText={setPhone} />
+                <TextInput
+                  style={styles.field}
+                  value={phone}
+                  onChangeText={(val) => {
+                    setPhone(val);
+                    persistCurrentProfile({ phone: val });
+                  }}
+                />
               </>
             )}
 
@@ -710,6 +1071,7 @@ export default function AuraDermApp() {
                   { key: 'cardiology', label: t.catCard },
                   { key: 'ophthalmology', label: t.catOphth },
                   { key: 'aesthetic', label: t.catAes },
+                  { key: 'general', label: t.catGen },
                 ] as const
               ).map((item) => (
                 <TouchableOpacity
@@ -729,7 +1091,7 @@ export default function AuraDermApp() {
               const specLabel = lang === 'kz' ? doc.specialtyKz : doc.specialtyEn;
               const aboutLabel = lang === 'kz' ? doc.aboutKz : doc.aboutEn;
               const reviews = lang === 'kz' ? doc.reviewsKz : doc.reviewsEn;
-              const docKZT = Math.round(doc.feeUSD * rateKZT).toLocaleString('ru-RU');
+              const docKZT = Math.round(doc.feeUSD * ratesFromUSD.KZT).toLocaleString('ru-RU');
               const showPhoto = !brokenAvatars[doc.id];
 
               return (
@@ -832,32 +1194,109 @@ export default function AuraDermApp() {
             <TouchableOpacity style={styles.actionBtn} onPress={() => setPage('booking')}>
               <Text style={styles.actionBtnText}>{t.toBookingBtn}</Text>
             </TouchableOpacity>
+
+            <View style={styles.medSectionCard}>
+              <Text style={styles.medSectionTitle}>💊 {t.medSectionTitle}</Text>
+              <View style={styles.slotWrap}>
+                {(
+                  [
+                    { key: 'all', label: t.medTopicAll },
+                    { key: 'heart', label: t.medTopicHeart },
+                    { key: 'back', label: t.medTopicBack },
+                    { key: 'skin', label: t.medTopicSkin },
+                    { key: 'nerves', label: t.medTopicNerves },
+                  ] as const
+                ).map((item) => (
+                  <TouchableOpacity
+                    key={item.key}
+                    style={[styles.filterChip, medTopic === item.key && styles.filterChipActive]}
+                    onPress={() => setMedTopic(item.key)}
+                  >
+                    <Text style={[styles.filterText, medTopic === item.key && styles.filterTextActive]}>
+                      {item.label}
+                    </Text>
+                  </TouchableOpacity>
+                ))}
+              </View>
+
+              {visibleMedicines.map((med) => (
+                <View key={med.id} style={styles.medItemRow}>
+                  <Text style={styles.docTitle}>{lang === 'kz' ? med.nameKz : med.nameEn}</Text>
+                  <Text style={styles.medGroupLabel}>{lang === 'kz' ? med.groupKz : med.groupEn}</Text>
+                  <Text style={styles.caption}>{lang === 'kz' ? med.noteKz : med.noteEn}</Text>
+                </View>
+              ))}
+
+              <Text style={styles.medDisclaimer}>{t.medDisclaimer}</Text>
+            </View>
+
+            <View style={styles.apiWidgetCard}>
+              <View style={styles.cardTop}>
+                <Text style={styles.apiWidgetTitle}>{t.apiCardTitle}</Text>
+                <TouchableOpacity style={styles.apiRefreshBtn} onPress={() => loadProductFromDummyJson()}>
+                  <Text style={styles.apiRefreshText}>{productLoading ? '...' : t.apiRefreshBtn}</Text>
+                </TouchableOpacity>
+              </View>
+              <View style={styles.apiWidgetBody}>
+                {productItem?.thumbnail ? <Image source={{ uri: productItem.thumbnail }} style={styles.apiThumb} /> : null}
+                <View style={{ flex: 1 }}>
+                  <Text style={styles.docTitle}>{productItem?.title ?? t.apiFallbackTitle}</Text>
+                  <Text style={styles.caption}>
+                    {productItem?.category ?? 'dummyjson.com'}
+                    {productItem?.price ? ` • $${productItem.price}` : ''}
+                  </Text>
+                  <Text style={styles.fxCaption}>
+                    {t.fxApiPrefix}: {fxSummary}
+                  </Text>
+                </View>
+              </View>
+            </View>
           </View>
         )}
 
         {page === 'booking' && (
           <View style={styles.panel}>
-            <Text style={styles.heading}>{t.bookingTitle}</Text>
-            <Text style={styles.docTitle}>
-              {selectedDoc.name} • {selectedDoc.age} {t.ageSuffix}
-            </Text>
-            <Text style={styles.caption}>
-              {lang === 'kz' ? selectedDoc.specialtyKz : selectedDoc.specialtyEn} • {selectedDoc.experienceYears}{' '}
-              {t.yrsSuffix} • ★ {selectedDoc.rating.toFixed(1)}
-            </Text>
-
-            <Text style={styles.fieldLabel}>{t.dayLabel}</Text>
-            <View style={styles.slotWrap}>
-              {dayList.map((dLabel, idx) => (
-                <TouchableOpacity
-                  key={dLabel}
-                  style={[styles.slotChip, idx === dayIndex && styles.slotChipActive]}
-                  onPress={() => setDayIndex(idx)}
-                >
-                  <Text style={[styles.slotText, idx === dayIndex && styles.slotTextActive]}>{dLabel}</Text>
-                </TouchableOpacity>
-              ))}
+            <View style={styles.cardTop}>
+              <Text style={styles.heading}>{t.bookingTitle}</Text>
+              <TouchableOpacity style={styles.calendarToggleBtn} onPress={() => setCalendarOpen((prev) => !prev)}>
+                <Text style={styles.calendarToggleText}>📅 {t.calendarToggleBtn}</Text>
+              </TouchableOpacity>
             </View>
+
+            <View style={styles.bookingDocBanner}>
+              <Text style={styles.bookingDocLabel}>{t.selectedDoctorLabel}</Text>
+              <Text style={styles.docTitle}>
+                {selectedDoc.name} • {lang === 'kz' ? selectedDoc.specialtyKz : selectedDoc.specialtyEn}
+              </Text>
+              <Text style={styles.caption}>
+                {selectedDoc.age} {t.ageSuffix} • {selectedDoc.experienceYears} {t.yrsSuffix} • ★{' '}
+                {selectedDoc.rating.toFixed(1)}
+              </Text>
+            </View>
+
+            {calendarOpen && (
+              <View style={styles.calendarBox}>
+                <Text style={styles.subHeading}>{t.calendarLabel}</Text>
+                <Text style={styles.caption}>2026 • {currentDayLabel}</Text>
+                <View style={styles.calendarGrid}>
+                  {CALENDAR_DATES.map((item, idx) => {
+                    const active = idx === dateIndex;
+                    return (
+                      <TouchableOpacity
+                        key={item.iso}
+                        style={[styles.calDayCell, active && styles.calDayCellActive]}
+                        onPress={() => setDateIndex(idx)}
+                      >
+                        <Text style={[styles.calDayNum, active && styles.calDayTextActive]}>{item.dayNum}</Text>
+                        <Text style={[styles.calDaySub, active && styles.calDayTextActive]} numberOfLines={1}>
+                          {lang === 'kz' ? item.labelKz : item.labelEn}
+                        </Text>
+                      </TouchableOpacity>
+                    );
+                  })}
+                </View>
+              </View>
+            )}
 
             <Text style={styles.fieldLabel}>{t.slotsLabel}</Text>
             <View style={styles.slotWrap}>
@@ -937,22 +1376,25 @@ export default function AuraDermApp() {
             <View style={styles.cardBox}>
               <Text style={styles.subHeading}>{t.addCardTitle}</Text>
               <TextInput
-                style={styles.field}
+                style={styles.cardInput}
                 value={cardBankInput}
                 onChangeText={setCardBankInput}
                 placeholder={t.cardBankPlaceholder}
+                placeholderTextColor="#64748B"
               />
               <TextInput
-                style={styles.field}
+                style={styles.cardInput}
                 value={cardNumberInput}
                 onChangeText={setCardNumberInput}
                 placeholder={t.cardNumberPlaceholder}
+                placeholderTextColor="#64748B"
               />
               <TextInput
-                style={styles.field}
+                style={styles.cardInput}
                 value={cardExpiryInput}
                 onChangeText={setCardExpiryInput}
                 placeholder={t.cardExpiryPlaceholder}
+                placeholderTextColor="#64748B"
               />
               {cardError !== '' && <Text style={styles.errorText}>{cardError}</Text>}
               <TouchableOpacity style={styles.secondaryBtn} onPress={handleRegisterCard}>
@@ -964,24 +1406,27 @@ export default function AuraDermApp() {
             <TextInput style={styles.field} value={promoCode} onChangeText={setPromoCode} placeholder={t.promoPlaceholder} />
             {hasPromo && <Text style={styles.promoNote}>{t.promoApplied}</Text>}
 
-            <View style={styles.currencyRow}>
-              <TouchableOpacity
-                style={[styles.currencyPill, currency === 'KZT' && styles.currencyPillActive]}
-                onPress={() => setCurrency('KZT')}
-              >
-                <Text style={[styles.currencyLabel, currency === 'KZT' && styles.currencyLabelActive]}>{t.kztBtn}</Text>
-              </TouchableOpacity>
-              <TouchableOpacity
-                style={[styles.currencyPill, currency === 'USD' && styles.currencyPillActive]}
-                onPress={() => setCurrency('USD')}
-              >
-                <Text style={[styles.currencyLabel, currency === 'USD' && styles.currencyLabelActive]}>{t.usdBtn}</Text>
-              </TouchableOpacity>
+            <Text style={styles.fieldLabel}>{t.currencySettingLabel}</Text>
+            <View style={styles.currencyGrid}>
+              {CURRENCY_OPTIONS.map((opt) => (
+                <TouchableOpacity
+                  key={opt.code}
+                  style={[styles.currencyPill, currency === opt.code && styles.currencyPillActive]}
+                  onPress={() => {
+                    setCurrency(opt.code);
+                    persistCurrentProfile({ currency: opt.code });
+                  }}
+                >
+                  <Text style={[styles.currencyLabel, currency === opt.code && styles.currencyLabelActive]}>
+                    {lang === 'kz' ? opt.labelKz : opt.labelEn}
+                  </Text>
+                </TouchableOpacity>
+              ))}
             </View>
 
             <Text style={styles.bigAmount}>{priceDisplay}</Text>
             <Text style={styles.caption}>
-              {currency === 'KZT' ? `USD: $${finalUSD.toFixed(2)}` : `KZT: ${totalKZT.toLocaleString('ru-RU')} ₸`}
+              USD: ${finalUSD.toFixed(2)} • ₸ {Math.round(finalUSD * ratesFromUSD.KZT).toLocaleString('ru-RU')}
             </Text>
 
             <TouchableOpacity style={styles.actionBtn} onPress={handleConfirmPayment}>
@@ -1017,6 +1462,7 @@ export default function AuraDermApp() {
                   onPress={() => {
                     setUserAvatarUri('');
                     setUserAvatarBroken(false);
+                    persistCurrentProfile({ avatarUri: '' });
                   }}
                 >
                   <Text style={styles.clearAvatarText}>{t.clearAvatarBtn}</Text>
@@ -1025,55 +1471,76 @@ export default function AuraDermApp() {
             </View>
 
             <Text style={styles.fieldLabel}>{t.nameLabel}</Text>
-            <TextInput style={styles.field} value={fullName} onChangeText={setFullName} />
+            <TextInput
+              style={styles.field}
+              value={fullName}
+              onChangeText={(val) => {
+                setFullName(val);
+                persistCurrentProfile({ fullName: val });
+              }}
+            />
 
             <Text style={styles.fieldLabel}>{t.phoneLabel}</Text>
-            <TextInput style={styles.field} value={phone} onChangeText={setPhone} />
+            <TextInput
+              style={styles.field}
+              value={phone}
+              onChangeText={(val) => {
+                setPhone(val);
+                persistCurrentProfile({ phone: val });
+              }}
+            />
 
             <Text style={styles.fieldLabel}>{t.emailLabel}</Text>
-            <TextInput style={styles.field} value={email} onChangeText={setEmail} />
-
-            <Text style={styles.fieldLabel}>{t.languageSettingLabel}</Text>
-            <View style={styles.currencyRow}>
-              <TouchableOpacity
-                style={[styles.currencyPill, lang === 'kz' && styles.currencyPillActive]}
-                onPress={() => setLang('kz')}
-              >
-                <Text style={[styles.currencyLabel, lang === 'kz' && styles.currencyLabelActive]}>Қазақша (KZ)</Text>
-              </TouchableOpacity>
-              <TouchableOpacity
-                style={[styles.currencyPill, lang === 'en' && styles.currencyPillActive]}
-                onPress={() => setLang('en')}
-              >
-                <Text style={[styles.currencyLabel, lang === 'en' && styles.currencyLabelActive]}>English (EN)</Text>
-              </TouchableOpacity>
-            </View>
+            <TextInput
+              style={styles.field}
+              value={email}
+              onChangeText={(val) => {
+                setEmail(val);
+                persistCurrentProfile({ email: val });
+              }}
+            />
 
             <Text style={styles.fieldLabel}>{t.currencySettingLabel}</Text>
-            <View style={styles.currencyRow}>
-              <TouchableOpacity
-                style={[styles.currencyPill, currency === 'KZT' && styles.currencyPillActive]}
-                onPress={() => setCurrency('KZT')}
-              >
-                <Text style={[styles.currencyLabel, currency === 'KZT' && styles.currencyLabelActive]}>{t.kztBtn}</Text>
-              </TouchableOpacity>
-              <TouchableOpacity
-                style={[styles.currencyPill, currency === 'USD' && styles.currencyPillActive]}
-                onPress={() => setCurrency('USD')}
-              >
-                <Text style={[styles.currencyLabel, currency === 'USD' && styles.currencyLabelActive]}>{t.usdBtn}</Text>
-              </TouchableOpacity>
+            <View style={styles.currencyGrid}>
+              {CURRENCY_OPTIONS.map((opt) => (
+                <TouchableOpacity
+                  key={`prof-${opt.code}`}
+                  style={[styles.currencyPill, currency === opt.code && styles.currencyPillActive]}
+                  onPress={() => {
+                    setCurrency(opt.code);
+                    persistCurrentProfile({ currency: opt.code });
+                  }}
+                >
+                  <Text style={[styles.currencyLabel, currency === opt.code && styles.currencyLabelActive]}>
+                    {lang === 'kz' ? opt.labelKz : opt.labelEn}
+                  </Text>
+                </TouchableOpacity>
+              ))}
             </View>
 
             <View style={styles.cardBox}>
               <Text style={styles.subHeading}>{t.notifTitle}</Text>
-              <TouchableOpacity style={styles.toggleRow} onPress={() => setReminderEnabled((prev) => !prev)}>
+              <TouchableOpacity
+                style={styles.toggleRow}
+                onPress={() => {
+                  const next = !reminderEnabled;
+                  setReminderEnabled(next);
+                  persistCurrentProfile({ reminderEnabled: next });
+                }}
+              >
                 <Text style={styles.toggleLabel}>{t.notifReminder}</Text>
                 <Text style={[styles.togglePill, reminderEnabled && styles.togglePillOn]}>
                   {reminderEnabled ? 'ON' : 'OFF'}
                 </Text>
               </TouchableOpacity>
-              <TouchableOpacity style={styles.toggleRow} onPress={() => setOffersEnabled((prev) => !prev)}>
+              <TouchableOpacity
+                style={styles.toggleRow}
+                onPress={() => {
+                  const next = !offersEnabled;
+                  setOffersEnabled(next);
+                  persistCurrentProfile({ offersEnabled: next });
+                }}
+              >
                 <Text style={styles.toggleLabel}>{t.notifOffers}</Text>
                 <Text style={[styles.togglePill, offersEnabled && styles.togglePillOn]}>
                   {offersEnabled ? 'ON' : 'OFF'}
@@ -1084,13 +1551,14 @@ export default function AuraDermApp() {
             <View style={styles.cardBox}>
               <Text style={styles.subHeading}>{t.passManagerTitle}</Text>
               <TextInput
-                style={styles.field}
+                style={styles.cardInput}
                 value={newPassword}
                 onChangeText={(val) => {
                   setNewPassword(val);
                   setPassUpdatedNotice('');
                 }}
                 placeholder={t.newPassPlaceholder}
+                placeholderTextColor="#64748B"
                 secureTextEntry
               />
               <TouchableOpacity style={styles.secondaryBtn} onPress={handleSaveNewPassword}>
@@ -1162,7 +1630,13 @@ export default function AuraDermApp() {
               ))
             )}
 
-            <TouchableOpacity style={styles.secondaryBtn} onPress={() => setPage('login')}>
+            <TouchableOpacity
+              style={styles.secondaryBtn}
+              onPress={() => {
+                persistCurrentProfile();
+                setPage('login');
+              }}
+            >
               <Text style={styles.secondaryBtnText}>{t.logout}</Text>
             </TouchableOpacity>
           </View>
@@ -1237,9 +1711,20 @@ const styles = StyleSheet.create({
   modeText: { fontSize: 12, fontWeight: '600', color: '#5B6275' },
   modeTextActive: { color: '#14161F', fontWeight: '700' },
   heading: { fontSize: 18, fontWeight: '700', color: '#14161F' },
-  subHeading: { fontSize: 14, fontWeight: '700', color: '#14161F', marginBottom: 8 },
+  subHeading: { fontSize: 14, fontWeight: '700', color: '#14161F', marginBottom: 6 },
   fieldLabel: { fontSize: 12, fontWeight: '700', color: '#14161F', marginTop: 8, marginBottom: 4 },
   field: { backgroundColor: '#F3F5FA', borderRadius: 10, paddingHorizontal: 12, paddingVertical: 10, fontSize: 14, color: '#14161F', marginBottom: 8 },
+  cardInput: {
+    backgroundColor: '#FFFFFF',
+    borderWidth: 1,
+    borderColor: '#CBD5E1',
+    borderRadius: 10,
+    paddingHorizontal: 12,
+    paddingVertical: 10,
+    fontSize: 14,
+    color: '#0F172A',
+    marginBottom: 8,
+  },
   promoNote: { fontSize: 12, fontWeight: '700', color: '#1B5E20', marginTop: 6, marginBottom: 4 },
   clientRecordCard: {
     flexDirection: 'row',
@@ -1334,13 +1819,91 @@ const styles = StyleSheet.create({
   infoMiniText: { color: '#2B44FF', fontSize: 11, fontWeight: '700' },
   cardActionMini: { backgroundColor: '#14161F', paddingHorizontal: 10, paddingVertical: 6, borderRadius: 8 },
   cardActionMiniText: { color: '#FFFFFF', fontSize: 11, fontWeight: '700' },
+  medSectionCard: {
+    backgroundColor: '#FFFFFF',
+    borderRadius: 14,
+    padding: 14,
+    marginTop: 12,
+    borderWidth: 1,
+    borderColor: '#E2E7F2',
+  },
+  medSectionTitle: { fontSize: 14, fontWeight: '700', color: '#14161F', marginBottom: 6 },
+  medItemRow: {
+    backgroundColor: '#F8FAFC',
+    borderRadius: 10,
+    padding: 10,
+    marginTop: 8,
+    borderWidth: 1,
+    borderColor: '#E2E8F0',
+  },
+  medGroupLabel: { fontSize: 11, fontWeight: '700', color: '#2B44FF', marginTop: 2 },
+  medDisclaimer: { fontSize: 11, color: '#64748B', marginTop: 10, fontStyle: 'italic' },
+  apiWidgetCard: {
+    backgroundColor: '#FFFFFF',
+    borderRadius: 14,
+    padding: 14,
+    marginTop: 12,
+    borderWidth: 1,
+    borderColor: '#E2E7F2',
+  },
+  apiWidgetTitle: { fontSize: 13, fontWeight: '700', color: '#14161F' },
+  apiRefreshBtn: { backgroundColor: '#EBF0FF', paddingHorizontal: 10, paddingVertical: 5, borderRadius: 8 },
+  apiRefreshText: { fontSize: 11, fontWeight: '700', color: '#2B44FF' },
+  apiWidgetBody: { flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: 10 },
+  apiThumb: { width: 44, height: 44, borderRadius: 10, backgroundColor: '#E5E7EB' },
+  fxCaption: { fontSize: 11, fontWeight: '600', color: '#2B44FF', marginTop: 3 },
+  calendarToggleBtn: { backgroundColor: '#EBF0FF', paddingHorizontal: 10, paddingVertical: 6, borderRadius: 10 },
+  calendarToggleText: { fontSize: 12, fontWeight: '700', color: '#2B44FF' },
+  bookingDocBanner: {
+    backgroundColor: '#F3F5FA',
+    borderRadius: 12,
+    padding: 12,
+    marginTop: 10,
+    marginBottom: 8,
+    borderLeftWidth: 4,
+    borderLeftColor: '#3B5BFF',
+  },
+  bookingDocLabel: { fontSize: 11, fontWeight: '700', color: '#3B5BFF', marginBottom: 2 },
+  calendarBox: {
+    backgroundColor: '#F8FAFC',
+    borderRadius: 12,
+    padding: 12,
+    borderWidth: 1,
+    borderColor: '#CBD5E1',
+    marginTop: 4,
+    marginBottom: 8,
+  },
+  calendarGrid: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 8,
+    marginTop: 8,
+  },
+  calDayCell: {
+    minWidth: 88,
+    flex: 1,
+    backgroundColor: '#FFFFFF',
+    borderWidth: 1,
+    borderColor: '#CBD5E1',
+    borderRadius: 10,
+    paddingVertical: 8,
+    paddingHorizontal: 10,
+    alignItems: 'center',
+  },
+  calDayCellActive: {
+    backgroundColor: '#14161F',
+    borderColor: '#14161F',
+  },
+  calDayNum: { fontSize: 15, fontWeight: '800', color: '#14161F' },
+  calDaySub: { fontSize: 11, fontWeight: '600', color: '#475569', marginTop: 2 },
+  calDayTextActive: { color: '#FFFFFF' },
   slotChip: { paddingVertical: 8, paddingHorizontal: 12, borderRadius: 10, backgroundColor: '#EEF1F8' },
   slotChipActive: { backgroundColor: '#14161F' },
   slotText: { fontSize: 12, fontWeight: '600', color: '#14161F' },
   slotTextActive: { color: '#FFFFFF' },
   cardBox: { backgroundColor: '#F3F5FA', borderRadius: 12, padding: 12, marginTop: 10, marginBottom: 6 },
-  currencyRow: { flexDirection: 'row', gap: 8, marginTop: 4, marginBottom: 6 },
-  currencyPill: { flex: 1, paddingVertical: 9, borderRadius: 10, backgroundColor: '#E4E8F5', alignItems: 'center' },
+  currencyGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 4, marginBottom: 6 },
+  currencyPill: { flex: 1, minWidth: 120, paddingVertical: 9, paddingHorizontal: 10, borderRadius: 10, backgroundColor: '#E4E8F5', alignItems: 'center' },
   currencyPillActive: { backgroundColor: '#14161F' },
   currencyLabel: { fontSize: 12, fontWeight: '700', color: '#14161F' },
   currencyLabelActive: { color: '#FFFFFF' },
